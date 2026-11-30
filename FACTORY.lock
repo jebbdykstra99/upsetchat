@@ -1,0 +1,17 @@
+{
+  "factory": "jebbdykstra99/subx-factory",
+  "version": "v1.2.10",
+  "room": "upsetchat",
+  "siteId": "upsetchat",
+  "files": {
+    "factory.js": "92f1f39d16a17beb25e189e277fd66c118cbb9959db6de430db98d974e0e9915",
+    "factory-signin.js": "51ce100803d5cc7270fbfa488841cb75594b8c0bf092ee41c28460c1d4105958",
+    "styles.css": "8b15748568a1216b4590276abcbb40d82bb0bee8acd19fc967880b114369d52f"
+  },
+  "keepFiles": [
+    "takedown.js"
+  ],
+  "exceptions": "see subx-factory EXCEPTIONS.md",
+  "stampedAt": "2026-11-30T23:58:52Z",
+  "masterRef": "subx-factory main @ 09ab8b46365151c290fd335702dee5578b00ddae (FACTORY_RELEASE.json v1.2.10, factory-signin.js sha256 51ce100803d5cc7270fbfa488841cb75594b8c0bf092ee41c28460c1d4105958, 24583 B; factory.js sha256 92f1f39d16a17beb25e189e277fd66c118cbb9959db6de430db98d974e0e9915)."
+}

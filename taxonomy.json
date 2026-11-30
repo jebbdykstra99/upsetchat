@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "name": "Upset desk",
+  "symbolPrefix": "$",
+  "topics": [
+    {
+      "id": "sports",
+      "label": "Sports",
+      "kind": "theme",
+      "blurb": "Scoreboard shocks with a date, a venue, and a final.",
+      "followDefault": false,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "sports"
+    },
+    {
+      "id": "miracle-on-ice",
+      "label": "Miracle on Ice",
+      "kind": "topic",
+      "blurb": "February 22, 1980, Lake Placid, United States 4, Soviet Union 3.",
+      "followDefault": true,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "miracle-on-ice"
+    },
+    {
+      "id": "super-bowl-iii",
+      "label": "Super Bowl III",
+      "kind": "topic",
+      "blurb": "January 12, 1969, Orange Bowl, Jets 16, Colts 7.",
+      "followDefault": true,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "super-bowl-iii"
+    },
+    {
+      "id": "douglas-tyson",
+      "label": "Douglas and Tyson",
+      "kind": "topic",
+      "blurb": "February 11, 1990, Tokyo Dome, 10th-round stoppage.",
+      "followDefault": true,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "douglas-tyson"
+    },
+    {
+      "id": "leicester",
+      "label": "Leicester City",
+      "kind": "topic",
+      "blurb": "2015/16 Premier League title, 81 points, 5000-to-1 preseason odds.",
+      "followDefault": true,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "leicester"
+    },
+    {
+      "id": "appalachian-state",
+      "label": "Appalachian State",
+      "kind": "topic",
+      "blurb": "September 1, 2007, Michigan Stadium, 34 to 32.",
+      "followDefault": true,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "appalachian-state"
+    },
+    {
+      "id": "politics",
+      "label": "Politics",
+      "kind": "theme",
+      "blurb": "Official returns, not vibes.",
+      "followDefault": false,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "politics"
+    },
+    {
+      "id": "truman-1948",
+      "label": "Truman 1948",
+      "kind": "topic",
+      "blurb": "November 2, 1948, Truman 303 electoral votes, Dewey 189.",
+      "followDefault": true,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "truman-1948"
+    },
+    {
+      "id": "attlee-1945",
+      "label": "Attlee 1945",
+      "kind": "topic",
+      "blurb": "July 5 poll, July 26 declaration, Labour 393 seats.",
+      "followDefault": true,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "attlee-1945"
+    },
+    {
+      "id": "ventura-1998",
+      "label": "Ventura 1998",
+      "kind": "topic",
+      "blurb": "November 3, 1998, Reform Party plurality in Minnesota.",
+      "followDefault": true,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "ventura-1998"
+    },
+    {
+      "id": "brat-cantor",
+      "label": "Brat and Cantor",
+      "kind": "topic",
+      "blurb": "June 10, 2014, Virginia 7th District Republican primary.",
+      "followDefault": true,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "brat-cantor"
+    },
+    {
+      "id": "chamorro-1990",
+      "label": "Chamorro 1990",
+      "kind": "topic",
+      "blurb": "February 25, 1990, Chamorro 54.7 percent, Ortega 40.8 percent.",
+      "followDefault": true,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "chamorro-1990"
+    },
+    {
+      "id": "debates",
+      "label": "Debates",
+      "kind": "theme",
+      "blurb": "Sports or politics, one night or a whole campaign.",
+      "followDefault": false,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "debates"
+    },
+    {
+      "id": "biggest-upset",
+      "label": "Biggest Upset?",
+      "kind": "theme",
+      "blurb": "Sports or politics, one night or a whole campaign.",
+      "followDefault": true,
+      "adminSeed": true,
+      "status": "active",
+      "nestSlug": "biggest-upset"
+    }
+  ],
+  "defaultWatchlist": [
+    "miracle-on-ice",
+    "super-bowl-iii",
+    "douglas-tyson",
+    "leicester",
+    "appalachian-state",
+    "truman-1948",
+    "attlee-1945",
+    "ventura-1998",
+    "brat-cantor",
+    "chamorro-1990",
+    "biggest-upset"
+  ],
+  "notes": "Launch tickers for sports and political upsets. Sourced scores and official returns."
+}
