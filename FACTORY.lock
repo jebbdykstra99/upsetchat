@@ -8,11 +8,11 @@
     "factory-md.js": "b0aa4eafc7e8d5a72eb7cf068a8050ab4c0756f47fa957c16bd853423357c1c4",
     "factory-more.js": "aa8e95dee7bbae6c2a9b8d177962637ea478977f54cded7188c2a222c7d497c9",
     "styles.css": "8b15748568a1216b4590276abcbb40d82bb0bee8acd19fc967880b114369d52f",
-    "factory-shell.css": "278f16afa620f1c00ff66625623b56fad5becc6449e821e780a1cbae044e4259"
+    "factory-shell.css": "8b7e08381a0fc3a374b66a2327de8401d5390c404f85d4133ebd6d1814f45437"
   },
   "keepFiles": [
     "takedown.js"
   ],
   "exceptions": "see subx-factory EXCEPTIONS.md",
-  "stampedAt": "2026-12-01T16:54:16Z"
+  "stampedAt": "2026-12-01T17:28:58Z"
 }
