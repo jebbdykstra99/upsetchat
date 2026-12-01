@@ -370,3 +370,61 @@ article.post.upset-highlight {
     padding: 6px 10px 4px;
   }
 }
+
+/* CDO visual fixes (2026-12-01): cat icon, Following clip, light avatars, pill fade. */
+
+/* 1. Mobile Dark Mode: no white square behind the SubX cat mark. */
+@media (max-width: 900px) {
+  html[data-theme="dark"] .subx-cat-link,
+  html[data-subx-shell][data-theme="dark"] .subx-cat-link {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #e7e9ea !important;
+    box-shadow: none !important;
+  }
+  html[data-theme="dark"] .subx-cat-link span,
+  html[data-subx-shell][data-theme="dark"] .subx-cat-link span {
+    background-color: currentColor !important;
+    filter: none;
+  }
+}
+
+/* 2. Mobile feed tab bar: hide the SOON badge so Following stays centered. */
+@media (max-width: 480px) {
+  #page-thoughts > .thoughts-tabs .tab-soon {
+    display: none !important;
+  }
+  #page-thoughts > .thoughts-tabs .thoughts-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 0.15rem;
+    font-size: 0.78rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: visible;
+  }
+  #page-thoughts > .thoughts-tabs {
+    align-items: stretch;
+    overflow: visible;
+  }
+}
+
+/* 3. Light Mode avatars: crisp fill so initials stay visible on white. */
+html[data-subx-shell]:not([data-theme="dark"]) .post-avatar,
+html[data-theme="light"] .post-avatar,
+html[data-subx-shell]:not([data-theme="dark"]) .thoughts-compose-avatar,
+html[data-theme="light"] .thoughts-compose-avatar {
+  background-color: #eff3f4 !important;
+  color: #0f1419 !important;
+  border: 1px solid #cfd9de;
+  box-sizing: border-box;
+}
+
+/* 4. Scrollable pill strips: right-edge fade as a scroll cue. */
+.upset-fork-pills.is-open.is-scrollable,
+.upset-compose-tags.is-open.is-scrollable {
+  padding-right: 28px;
+  -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+}

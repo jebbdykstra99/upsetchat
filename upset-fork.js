@@ -437,6 +437,16 @@
     return chrome;
   }
 
+  function syncScrollCues() {
+    var ids = ['upset-fork-pills', 'upset-compose-tags'];
+    for (var i = 0; i < ids.length; i++) {
+      var row = document.getElementById(ids[i]);
+      if (!row) continue;
+      var scrollable = row.classList.contains('is-open') && (row.scrollWidth > row.clientWidth + 1);
+      row.classList.toggle('is-scrollable', scrollable);
+    }
+  }
+
   function renderPills() {
     var row = document.getElementById('upset-fork-pills');
     if (!row) return;
@@ -444,6 +454,7 @@
     var list = SUBS[state.vertical] || [];
     if (!list.length) {
       row.classList.remove('is-open');
+      row.classList.remove('is-scrollable');
       return;
     }
     row.classList.add('is-open');
@@ -458,6 +469,7 @@
         text: item.label
       }));
     });
+    syncScrollCues();
   }
 
   function syncChrome() {
@@ -548,6 +560,7 @@
     while (box.firstChild) box.removeChild(box.firstChild);
     if (state.vertical === 'all') {
       box.classList.remove('is-open');
+      box.classList.remove('is-scrollable');
       return;
     }
     box.classList.add('is-open');
@@ -571,6 +584,7 @@
         text: item.label
       }));
     });
+    syncScrollCues();
   }
 
   function decoratePosts() {
@@ -998,6 +1012,11 @@
     applyFeed();
     renderLeaderboard();
     listenData();
+    if (!boot.__scrollCue) {
+      boot.__scrollCue = 1;
+      window.addEventListener('resize', syncScrollCues);
+    }
+    syncScrollCues();
     if (global.firebase && firebase.auth) {
       try {
         firebase.auth().onAuthStateChanged(function () {
