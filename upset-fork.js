@@ -112,6 +112,8 @@
   var applying = false;
   var voteUnsub = null;
   var postUnsub = null;
+  var hidesUnsub = null;
+  var hiddenIds = {};
   var bootTimer = 0;
 
   function hasOwn(obj, key) {
@@ -247,7 +249,7 @@
   function topicIdsForSelection(vertical, sub) {
     if (!vertical || vertical === 'all') return [];
     var ids = [TOPIC_PREFIX + vertical];
-    if (sub && sub.indexOf('all-') !== 0) ids.push(TOPIC_PREFIX + vertical + ':' + sub);
+    if (sub && allowedSub(vertical, sub) && sub.indexOf('all-') !== 0) ids.push(TOPIC_PREFIX + vertical + ':' + sub);
     return ids;
   }
 
@@ -255,6 +257,45 @@
     if (vertical === 'politics') return 'all-politics';
     if (vertical === 'sports') return 'all-sports';
     return '';
+  }
+
+  function allowedSub(vertical, sub) {
+    if (!vertical || vertical === 'all' || !sub) return false;
+    var list = SUBS[vertical] || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === sub) return true;
+    }
+    return false;
+  }
+
+  function sanitizeSub(vertical, sub) {
+    if (!vertical || vertical === 'all') return '';
+    if (allowedSub(vertical, sub)) return sub;
+    return defaultSub(vertical);
+  }
+
+  function demoAllowed() {
+    var host = '';
+    try { host = String(location.hostname || '').toLowerCase(); } catch (e) {}
+    return host === 'localhost' || host === '127.0.0.1' || host === '::1';
+  }
+
+  function isModeratedPost(post, id) {
+    if (!post) return true;
+    var postId = id || post.id || '';
+    if (postId && hiddenIds[postId]) return true;
+    if (post.parentId && hiddenIds[post.parentId]) return true;
+    if (post.authorUid && hiddenIds['uid:' + post.authorUid]) return true;
+    if (post.hidden === true || post.removed === true || post.deleted === true) return true;
+    var status = post.status;
+    if (status === 'hidden' || status === 'removed' || status === 'deleted') return true;
+    return false;
+  }
+
+  function evictModeratedCache() {
+    Object.keys(postCache).forEach(function (id) {
+      if (isModeratedPost(postCache[id], id)) delete postCache[id];
+    });
   }
 
   function loadState() {
@@ -265,7 +306,7 @@
         var parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
           if (parsed.vertical === 'politics' || parsed.vertical === 'sports' || parsed.vertical === 'all') next.vertical = parsed.vertical;
-          if (typeof parsed.sub === 'string') next.sub = parsed.sub;
+          if (typeof parsed.sub === 'string') next.sub = sanitizeSub(next.vertical, parsed.sub);
           if (parsed.sort === 'new' || parsed.sort === 'hot' || parsed.sort === 'impactful') next.sort = parsed.sort;
         }
       }
@@ -276,11 +317,10 @@
       var s = q.get('s');
       var sort = q.get('sort');
       if (v === 'politics' || v === 'sports' || v === 'all') next.vertical = v;
-      if (s) next.sub = s;
+      if (s) next.sub = sanitizeSub(next.vertical, s);
       if (sort === 'new' || sort === 'hot' || sort === 'impactful') next.sort = sort;
     } catch (e2) {}
-    if (next.vertical === 'all') next.sub = '';
-    else if (!next.sub) next.sub = defaultSub(next.vertical);
+    next.sub = sanitizeSub(next.vertical, next.sub);
     state = next;
     return state;
   }
@@ -387,6 +427,12 @@
       topicIds: cached.topicIds || [],
       vertical: cached.vertical,
       subCategory: cached.subCategory,
+      authorUid: cached.authorUid || '',
+      parentId: cached.parentId || '',
+      hidden: cached.hidden,
+      removed: cached.removed,
+      deleted: cached.deleted,
+      status: cached.status,
       ms: cached.ms || 0,
       likes: cached.likes || 0
     };
@@ -517,7 +563,7 @@
   }
 
   function setSub(id) {
-    state.sub = id || defaultSub(state.vertical);
+    state.sub = sanitizeSub(state.vertical, id);
     saveState();
     syncChrome();
     applyFeed();
@@ -636,7 +682,7 @@
     var visible = [];
     articles.forEach(function (article) {
       var rec = articleRecord(article);
-      var ok = postMatches(rec, state.vertical, state.sub);
+      var ok = postMatches(rec, state.vertical, state.sub) && !isModeratedPost(rec, rec.id);
       article.classList.toggle('upset-hidden', !ok);
       if (ok) visible.push(article);
     });
@@ -704,6 +750,7 @@
     var seen = {};
     function add(rec) {
       if (!rec || !rec.id || seen[rec.id]) return;
+      if (isModeratedPost(rec, rec.id)) return;
       if (!postMatches(rec, state.vertical, state.sub)) return;
       seen[rec.id] = true;
       rows.push({
@@ -834,9 +881,8 @@
     });
   }
 
-  function rememberPost(data, id) {
-    if (!data || data.siteId && data.siteId !== SITE_ID) return;
-    postCache[id] = {
+  function recFromData(data, id) {
+    return {
       id: id,
       text: data.text || '',
       title: data.title || '',
@@ -845,9 +891,28 @@
       topicIds: Array.isArray(data.topicIds) ? data.topicIds.slice() : [],
       vertical: data.vertical,
       subCategory: data.subCategory,
+      authorUid: data.authorUid || '',
+      parentId: data.parentId || '',
+      hidden: data.hidden,
+      removed: data.removed,
+      deleted: data.deleted,
+      status: data.status,
       ms: data.createdAt && data.createdAt.toMillis ? data.createdAt.toMillis() : (data.ms || 0),
       likes: data.likeCount || (data.likes && typeof data.likes === 'object' ? Object.keys(data.likes).length : 0)
     };
+  }
+
+  function rememberPost(data, id, into) {
+    var target = into || postCache;
+    if (!data || (data.siteId && data.siteId !== SITE_ID)) return null;
+    if (isModeratedPost(data, id)) {
+      delete target[id];
+      if (target !== postCache) delete postCache[id];
+      return null;
+    }
+    var rec = recFromData(data, id);
+    target[id] = rec;
+    return rec;
   }
 
   function listenData() {
@@ -855,9 +920,35 @@
     if (!db || demoMode) return;
     if (voteUnsub) { try { voteUnsub(); } catch (e) {} voteUnsub = null; }
     if (postUnsub) { try { postUnsub(); } catch (e2) {} postUnsub = null; }
+    if (hidesUnsub) { try { hidesUnsub(); } catch (eH) {} hidesUnsub = null; }
+    try {
+      hidesUnsub = db.collection('hides').where('siteId', '==', SITE_ID).onSnapshot(function (snap) {
+        var next = {};
+        snap.forEach(function (d) {
+          var row = d.data() || {};
+          if (row.postId) next[row.postId] = true;
+        });
+        hiddenIds = next;
+        evictModeratedCache();
+        applyFeed();
+        renderLeaderboard();
+      }, function (err) { console.warn('upset-fork hides', err); });
+    } catch (eHides) { console.warn('upset-fork hides listen', eHides); }
     try {
       postUnsub = db.collection('posts').where('siteId', '==', SITE_ID).limit(300).onSnapshot(function (snap) {
-        snap.forEach(function (doc) { rememberPost(doc.data() || {}, doc.id); });
+        var next = {};
+        snap.docChanges().forEach(function (change) {
+          if (change.type === 'removed') {
+            delete postCache[change.doc.id];
+            return;
+          }
+          rememberPost(change.doc.data() || {}, change.doc.id, next);
+        });
+        snap.forEach(function (doc) {
+          rememberPost(doc.data() || {}, doc.id, next);
+        });
+        postCache = next;
+        evictModeratedCache();
         applyFeed();
         renderLeaderboard();
       }, function (err) { console.warn('upset-fork posts', err); });
@@ -951,9 +1042,11 @@
   }
 
   function useDemo(payload) {
+    if (!demoAllowed()) return api;
     demoMode = true;
     if (voteUnsub) { try { voteUnsub(); } catch (e) {} voteUnsub = null; }
     if (postUnsub) { try { postUnsub(); } catch (e2) {} postUnsub = null; }
+    if (hidesUnsub) { try { hidesUnsub(); } catch (e3) {} hidesUnsub = null; }
     postCache = {};
     voteCounts = {};
     myVotes = {};
@@ -1044,12 +1137,12 @@
     VERTICALS: VERTICALS,
     SUBS: SUBS,
     NEST_MAP: NEST_MAP,
-    useDemo: useDemo,
     setVertical: setVertical,
     setSub: setSub,
     setSort: setSort,
     getState: function () { return { vertical: state.vertical, sub: state.sub, sort: state.sort }; }
   };
+  if (demoAllowed()) api.useDemo = useDemo;
   global.UpsetFork = api;
 
   if (global.document) {
