@@ -11,7 +11,9 @@
     "factory-shell.css": "278f16afa620f1c00ff66625623b56fad5becc6449e821e780a1cbae044e4259"
   },
   "keepFiles": [
-    "takedown.js"
+    "takedown.js",
+    "upset-fork.js",
+    "upset-fork.css"
   ],
   "exceptions": "see subx-factory EXCEPTIONS.md",
   "stampedAt": "2026-12-01T16:54:16Z"

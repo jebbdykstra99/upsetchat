@@ -543,6 +543,14 @@
     "following": true,
     "notifs": true
   },
+  "marketFork": {
+    "id": "upset-fork",
+    "version": "1.0.0",
+    "module": "upset-fork.js",
+    "css": "upset-fork.css",
+    "declared": true,
+    "notes": "Opt-in market fork for vertical tabs, sub-pills, and Most Impactful voting. Shared Shell core files stay untouched."
+  },
   "skin": {
     "avatarInitials": "UP",
     "bioDefault": "Sourced talk on history's greatest upsets.",
