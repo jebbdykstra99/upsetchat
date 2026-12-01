@@ -33,7 +33,9 @@
       "#141416"
     ],
     "accentLight": "#875900",
-    "accentDark": "#c69540"
+    "accentDark": "#c69540",
+    "accentFill": "#9a6b00",
+    "accentOn": "#ffffff"
   },
   "trends": [
     {
@@ -555,7 +557,7 @@
   },
   "skin": {
     "avatarInitials": "UP",
-    "bioDefault": "Sourced talk on history's greatest upsets.",
+    "bioDefault": "Nobody saw it coming. Sourced scores and vote counts, then the argument.",
     "exploreEmpty": "Nothing in this upset room matched that.",
     "profileEmpty": "No posts yet. Hit Post with a sourced score, a vote count, or a debate.",
     "guestHandle": "guestupset",
