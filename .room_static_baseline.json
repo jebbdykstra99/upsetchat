@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "460fee16872b43f2b0cc09047afaf781205951fd",
+  "note": "Pre-existing findings. CI warns on these and fails on any new finding. noindex, pii, path, lock, budget, minAge, legal and stale cannot be listed here.",
+  "counts": {
+    "stylesheet": 1
+  },
+  "findings": [
+    {
+      "code": "stylesheet",
+      "msg": "index.html: external stylesheet https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    }
+  ]
+}
