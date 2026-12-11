@@ -5,12 +5,14 @@
   "siteId": "upsetchat",
   "files": {
     "factory.js": "91d314493f632b9b1af6ddbd4d0a49ee49d85f60595ef6b25c2e66ff919f35f5",
+    "factory-hero.js": "7053fb269848461b800f09c41fd6d19c694606ea0e058a0d00c7d1b217b5e64c",
     "factory-md.js": "a85d72411affc145cd3b3dc28831449bc053863eb3d6f8387cff6268cca5ab18",
     "factory-more.js": "bd2523a786babb49b55a35c864285d8aa45b7f9e8bba9e199c0c1490905bd43f",
     "factory-discover.js": "13f27ef9a785fa4c18a2e87478bcae698e479d7139282ab691362dd898918820",
     "rooms-directory.json": "b9c0499d320d8e3798c6c01b4daef3655eddebdd313306d8b4f418fe0f04dd69",
+    "factory-signin.js": "73756b9bbc77373148e5a68757f60dd70aa77820fd2a727e0178965b70110a7b",
     "styles.css": "8b15748568a1216b4590276abcbb40d82bb0bee8acd19fc967880b114369d52f",
-    "factory-shell.css": "e026daa2d4bb578bc1555dc10b22197811ebc777b2b2604692335e0a780fb0ce"
+    "factory-shell.css": "f4b3bfd367dd6944bd1838ecde7b391befe2788652548793e6c6ce8c7042038b"
   },
   "keepFiles": [
     "takedown.js",
@@ -18,5 +20,5 @@
     "upset-fork.css"
   ],
   "exceptions": "see subx-factory EXCEPTIONS.md",
-  "stampedAt": "2026-12-10T19:59:05Z"
+  "stampedAt": "2026-12-11T18:33:08Z"
 }
