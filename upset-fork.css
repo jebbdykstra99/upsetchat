@@ -1,8 +1,8 @@
 /* upsetchat declared market fork (opt-in). Does not edit Shared Shell core. */
 
 :root {
-  --upset-accent: #9A6B00;
-  --upset-accent-ink: #7A5200;
+  --upset-accent: #8B6100;
+  --upset-accent-ink: #7a5500;
 }
 
 html[data-theme="dark"] {
@@ -62,11 +62,11 @@ html[data-theme="dark"] {
 .upset-fork-tab[aria-selected="true"] {
   color: var(--text, #0f1419);
   font-weight: 700;
-  border-bottom-color: var(--upset-accent, #9A6B00);
+  border-bottom-color: var(--upset-accent, #8B6100);
 }
 
 .upset-fork-tab:focus-visible {
-  outline: 2px solid var(--upset-accent, #9A6B00);
+  outline: 2px solid var(--upset-accent, #8B6100);
   outline-offset: -2px;
 }
 
@@ -118,7 +118,7 @@ html[data-theme="dark"] {
 }
 
 .upset-fork-sort button:focus-visible {
-  outline: 2px solid var(--upset-accent, #9A6B00);
+  outline: 2px solid var(--upset-accent, #8B6100);
   outline-offset: -2px;
 }
 
@@ -170,13 +170,13 @@ html[data-theme="dark"] {
 }
 
 .upset-pill[aria-pressed="true"] {
-  border-color: var(--upset-accent, #9A6B00);
-  color: var(--upset-accent-ink, #7A5200);
-  background: color-mix(in srgb, var(--upset-accent, #9A6B00) 12%, var(--bg, #ffffff));
+  border-color: var(--upset-accent, #8B6100);
+  color: var(--upset-accent-ink, #7a5500);
+  background: color-mix(in srgb, var(--upset-accent, #8B6100) 12%, var(--bg, #ffffff));
 }
 
 .upset-pill:focus-visible {
-  outline: 2px solid var(--upset-accent, #9A6B00);
+  outline: 2px solid var(--upset-accent, #8B6100);
   outline-offset: 2px;
 }
 
@@ -242,13 +242,13 @@ html[data-theme="dark"] {
 }
 
 .upset-impact-btn.is-on {
-  border-color: var(--upset-accent, #9A6B00);
-  color: var(--upset-accent-ink, #7A5200);
-  background: color-mix(in srgb, var(--upset-accent, #9A6B00) 12%, transparent);
+  border-color: var(--upset-accent, #8B6100);
+  color: var(--upset-accent-ink, #7a5500);
+  background: color-mix(in srgb, var(--upset-accent, #8B6100) 12%, transparent);
 }
 
 .upset-impact-btn:focus-visible {
-  outline: 2px solid var(--upset-accent, #9A6B00);
+  outline: 2px solid var(--upset-accent, #8B6100);
   outline-offset: 2px;
 }
 
@@ -266,7 +266,7 @@ html[data-theme="dark"] {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--upset-accent-ink, #7A5200);
+  color: var(--upset-accent-ink, #7a5500);
   margin: 0 0 4px;
 }
 
@@ -356,9 +356,9 @@ article.post.upset-hidden {
 }
 
 article.post.upset-highlight {
-  outline: 2px solid var(--upset-accent, #9A6B00);
+  outline: 2px solid var(--upset-accent, #8B6100);
   outline-offset: -2px;
-  background: color-mix(in srgb, var(--upset-accent, #9A6B00) 8%, var(--bg, #ffffff)) !important;
+  background: color-mix(in srgb, var(--upset-accent, #8B6100) 8%, var(--bg, #ffffff)) !important;
 }
 
 @media (max-width: 640px) {
